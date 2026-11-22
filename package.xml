@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>auditory_cues</name>
+  <version>0.1.0</version>
+  <description>常時動く発話検出ノード (/auditory/cue)。聞き取りの番以外でも人の声を検出する</description>
+  <maintainer email="163533636+PyLoT-Robotics@users.noreply.github.com">PyLoT Robotics</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>audio_common_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <!-- onnxruntime と huggingface_hub は rosdep に鍵が無いので、Docker の pip で入れる
+       (docker/Dockerfile の onnxruntime と pip install huggingface_hub)。 -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

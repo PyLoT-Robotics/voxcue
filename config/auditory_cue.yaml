@@ -1,0 +1,16 @@
+/auditory_cue_node:
+  ros__parameters:
+    # Silero VAD (whisper_ros と同じ mgonzs13/silero-vad-onnx のモデル。別インスタンス)
+    model_repo: "mgonzs13/silero-vad-onnx"
+    model_filename: "silero_vad.onnx"
+    model_path: ""            # 空なら huggingface_hub.hf_hub_download で取得する
+
+    sample_rate: 16000        # これ以外の /audio/in は WARN して捨てる
+    start_threshold: 0.5      # 発話開始の VAD 確率
+    end_threshold: 0.35       # 発話終了の VAD 確率
+    min_speech_ms: 150        # 開始しきい値以上が続く時間
+    min_silence_ms: 128       # 終了しきい値未満が続く時間
+    gate_sec: 0.3             # TTS 終了後に開始を出さない時間
+    audio_stale_sec: 0.5      # これ以上 /audio/in が来なければ vad_prob 0 / speech_active false
+    publish_rate_hz: 20.0     # /auditory/cue の周期
+    energy_floor_dbfs: -100.0 # 無音の dBFS の下限
